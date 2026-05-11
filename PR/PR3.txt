@@ -1,0 +1,38 @@
+import numpy as np
+import pandas as pd
+
+df = pd.read_csv("student.csv")
+print(df)
+df.info()
+
+print(df.loc[:,'Age'].mean())
+print(df.loc[:,'Age'].mode())
+print(df.loc[:,'Age'].std())
+print(df.loc[:,'Gender'].mean())
+print(df.loc[:,'Age'].mode())
+
+print(df.groupby(df['Gender']).Age.mean())
+df.min()
+df.max()
+df.mode()
+
+from sklearn import preprocessing
+
+enc = preprocessing.OneHotEncoder()
+enc_df = df.DataFrame(enc.fit_transform(df[['Gender']]).toarray())
+print(enc_df)
+
+#3b From Here
+
+df = pd.read_csv("iris.csv")
+print(df)
+df.info()
+
+irisSet = (df['species'] == 'setosa')
+print(df[irisSet].describe())
+
+irisVers = (df['species'] == 'versicolor')
+print(df[irisVers].describe())
+    
+irisVerg = (df['species'] == 'virginica')
+print(df[irisVerg].describe())

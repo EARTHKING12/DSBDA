@@ -1,0 +1,43 @@
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+df=pd.read_csv("Iris.csv")
+df
+df.head()
+df.tail()
+df.info()
+df.describe()
+df.isnull().sum()
+df.duplicated().sum()
+
+cols=df.columns
+print(cols)
+print(df["Id"].astype)
+print(df['SepalLengthCm'].astype)
+print(df['PetalLengthCm'].astype)
+print(df['PetalWidthCm'].astype)
+df.columns
+
+num_cols=["SepalLengthCm","SepalWidthCm","PetalLengthCm","PetalWidthCm"]
+for i in num_cols:
+    sns.histplot(data=df,x=i,kde=True)
+    plt.show()
+
+sns.boxplot(data=df,x="SepalLengthCm")
+sns.boxplot(data=df,x="SepalWidthCm")
+sns.boxplot(data=df,x="PetalLengthCm")
+sns.boxplot(data=df,x="PetalWidthCm")
+
+Q1=np.percentile(df["SepalWidthCm"],25)
+Q3=np.percentile(df["SepalWidthCm"],75)
+IQR=Q3-Q1
+lower=Q1-1.5*IQR
+upper=Q3+1.5*IQR
+
+print("Q1-->",Q1)
+print("Q3-->",Q3)
+print("IQR-->",IQR)
+print("lower-->",lower)
+print("upper-->",upper)
+

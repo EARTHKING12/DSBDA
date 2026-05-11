@@ -1,0 +1,27 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+df=sns.load_dataset("titanic")
+df
+
+df.head()
+df.tail()
+df.tail()
+df.info()
+df.describe()
+df.isnull().sum()
+df["age"]=df["age"].fillna(df["age"].mean())
+df["embarked"]=df["embarked"].fillna(df["embarked"].mode()[0])
+df=df.drop(columns="embark_town")
+df=df.drop(columns="deck")
+df=df.drop(columns="who")
+df.isnull().sum()
+sns.histplot(data=df,x="age",hue="sex")
+sns.boxplot(data=df,x="age",y="sex")
+sns.boxplot(data=df,x="fare",y="sex")
+sns.barplot(data=df,x="sex",y="age",hue="alive")
+sns.countplot(data=df,x="sex")
+sns.countplot(data=df,x="sex")
+sns.countplot(data=df,x="alive")
+sns.countplot(data=df,x="sex",hue="survived")

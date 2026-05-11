@@ -1,0 +1,33 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+df=sns.load_dataset("titanic")
+df
+df.head(10)
+df.tail()
+df.info()
+df.describe()
+df.isnull().sum()
+df["age"]=df["age"].fillna(df["age"].mean())
+df["embarked"]=df["embarked"].fillna(df["embarked"].mode()[0])
+df["embark_town"]=df["embark_town"].fillna(df["embark_town"].mode()[0])
+df=df.drop(columns="deck")
+df=df.drop(columns="embark_town")
+df=df.drop(columns="who")
+df.isnull().sum()
+df["age"]=df["age"].astype(int)
+df
+num_col=df[["pclass","age","fare"]]
+df["sex"].value_counts()
+sns.countplot(data=df,x="sex")
+sns.histplot(data=df,x="pclass",kde=True)
+sns.histplot(data=df,x="fare",bins=30,kde=True)
+sns.histplot(data=df,x="fare",bins=30,kde=True)
+df.columns
+sns.countplot(data=df,x="class")
+sns.barplot(data=df,y="age",x="sex",hue="alive")
+
+plt.figure(figsize=(12,8))
+corr=df.corr(numeric_only=True)
+sns.heatmap(corr,annot=True)

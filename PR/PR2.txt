@@ -1,0 +1,79 @@
+import pandas as pd
+import numpy as np
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+data={
+    "name":["Niranjan","Pruthvi","Pradip","Sai","HariOm","Ram","Siddhu","Swapnil","Bhakti"],
+    "Marks":[67,9,70,np.nan,40,79,67,100,60],
+    "age":[21,np.nan,20,21,13,np.nan,21,20,20],
+    "gender":["Male","Female","Male","Male","Male","Male","Female","Male","Female"],
+    "result":["P","F","P","F",np.nan,"P","P","F","P"]
+}
+
+df=pd.DataFrame(data)
+df
+df.head()
+df.tail()
+df.info()
+df.describe()
+df.shape
+df.columns
+df.isnull()
+df.isnull().sum()
+df.duplicated()
+df.duplicated().sum()
+df["Marks"]=df["Marks"].fillna(df["Marks"].mean())
+df["age"]=df["age"].fillna(df["age"].mean())
+df["result"]=df["result"].fillna(df["result"].mode()[0])
+df.isnull().sum()
+df
+df["age"]=df["age"].astype(int)
+df
+df["Marks"]=df["Marks"].astype(int)
+df
+
+out={"Male":1,"Female":0}
+df["gender"]=df["gender"].map(out)
+df
+
+out={"P":1,"F":0}
+df["result"]=df["result"].map(out)
+df
+
+sns.histplot(df["Marks"],kde=True)
+sns.histplot(df["age"],kde=True)
+df["age"].skew()
+df["Marks"].skew()
+
+Q1=np.percentile(df["age"],25)
+Q3=np.percentile(df["age"],75)
+
+IQR=Q3-Q1
+print(IQR)
+
+lower_bound=Q1-1.5*IQR
+upper_bound=Q3+1.5*IQR
+lower_bound
+upper_bound
+df["age"]=df["age"].clip(lower_bound,upper_bound)
+df["age"].skew()
+sns.histplot(df["age"],kde=True)
+
+Q1_marks=np.percentile(df["Marks"],25)
+Q3_marks=np.percentile(df["Marks"],75)
+IQR_marks=Q3_marks-Q1_marks
+print(IQR_marks)
+lower_bound_marks=Q1_marks-1.5*IQR_marks
+upper_bound_marks=Q3_marks+1.5*IQR_marks
+
+df["Marks"]=df["Marks"].clip(lower_bound_marks,upper_bound_marks)
+df["Marks"].skew()
+df
+
+from sklearn.preprocessing import LabelEncoder
+LE=LabelEncoder()
+df["Marks"]=LE.fit_transform(df["Marks"])
+df["age"]=LE.fit_transform(df["age"])
+df
+
